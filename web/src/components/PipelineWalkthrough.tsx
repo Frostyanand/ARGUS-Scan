@@ -30,10 +30,10 @@ const STEPS: PipelineStep[] = [
       "A Vision Transformer and two independent CNN families grade 8 rotated/flipped orientations for consensus.",
     detailHeading: "Multi-Family Ensemble + Calibrated Stacking",
     detailBody:
-      "Rather than relying on a single network, ARGUS-Scan evaluates DINOv3 ViT-L/16, two ConvNeXt-Base folds, and a Ben Graham contrast-normalized EfficientNetV2-M across 8 dihedral views. A calibrated LightGBM stacker fuses those ordinal outputs into ICDR 0–4 probabilities and referral risk.",
+      "Rather than relying on a single network, ARGUS-Scan evaluates DINOv3 ViT-L/16, two ConvNeXt-Base folds, and two Ben Graham contrast-normalized EfficientNetV2-M folds across 8 dihedral views. A calibrated LightGBM stacker fuses those ordinal outputs into ICDR 0–4 probabilities and referral risk.",
     stats: [
-      { value: "0.983", label: "External referable DR AUROC on Messidor-2 (1,726 eyes)" },
-      { value: "3.20×", label: "Grad-CAM attention enrichment inside DDR lesion masks" },
+      { value: "0.985", label: "External referable DR AUROC on Messidor-2 (1,726 eyes)" },
+      { value: "3.18×", label: "Grad-CAM attention enrichment inside DDR lesion masks" },
     ],
   },
   {

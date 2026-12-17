@@ -332,9 +332,9 @@ export const Landing: React.FC<LandingProps> = ({ mode, health, onNavigate }) =>
           <div className="evidence-kpis">
             <div className="evidence-kpi">
               <div className="evidence-kpi-label">Messidor-2 External</div>
-              <div className="evidence-kpi-val">0.983 AUROC</div>
+              <div className="evidence-kpi-val">0.985 AUROC</div>
               <p className="evidence-kpi-desc">
-                95% CI (0.977–0.988) across 1,726 adjudicated retinal photographs with 96.7%
+                95% CI (0.980–0.989) across 1,726 adjudicated retinal photographs with 97.9%
                 specificity.
               </p>
             </div>
@@ -350,9 +350,9 @@ export const Landing: React.FC<LandingProps> = ({ mode, health, onNavigate }) =>
 
             <div className="evidence-kpi">
               <div className="evidence-kpi-label">Lesion Grounding</div>
-              <div className="evidence-kpi-val">3.20× DDR</div>
+              <div className="evidence-kpi-val">3.18× DDR</div>
               <p className="evidence-kpi-desc">
-                Grad-CAM attention energy concentrates 3.20× higher inside annotated DDR lesion
+                Grad-CAM attention energy concentrates 3.18× higher inside annotated DDR lesion
                 masks than random baseline.
               </p>
             </div>
@@ -440,7 +440,7 @@ export const Landing: React.FC<LandingProps> = ({ mode, health, onNavigate }) =>
               </div>
               <div className="cmd-box">
                 <span className="cmd-text">
-                  git clone https://github.com/Frostyanand/Project-ARGUS.git
+                  git clone https://github.com/Frostyanand/ARGUS-Scan.git
                 </span>
                 <button
                   type="button"
@@ -448,7 +448,7 @@ export const Landing: React.FC<LandingProps> = ({ mode, health, onNavigate }) =>
                   onClick={() =>
                     copyCommand(
                       "clone",
-                      "git clone https://github.com/Frostyanand/Project-ARGUS.git"
+                      "git clone https://github.com/Frostyanand/ARGUS-Scan.git"
                     )
                   }
                 >
@@ -551,7 +551,7 @@ export const Landing: React.FC<LandingProps> = ({ mode, health, onNavigate }) =>
                 GitHub Repository
               </a>
               <span className="mono" style={{ fontSize: "12px", color: "var(--ink-tertiary)" }}>
-                Model dr-v1.0.0
+                Model dr-v2.0.0
               </span>
             </div>
           </div>

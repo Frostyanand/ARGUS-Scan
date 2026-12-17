@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import type { HealthState, RuntimeMode } from "./types/api";
 
 export const GITHUB_REPO_URL =
-  import.meta.env.VITE_GITHUB_URL || "https://github.com/Frostyanand/Project-ARGUS";
+  import.meta.env.VITE_GITHUB_URL || "https://github.com/Frostyanand/ARGUS-Scan";
 
 export const IS_CLOUD_BUILD = import.meta.env.VITE_DEPLOY_TARGET === "vercel";
 
