@@ -1,6 +1,7 @@
 import React from "react";
 import { GITHUB_REPO_URL } from "../config";
 import type { HealthState, RuntimeMode } from "../types/api";
+import { ArgusLogo } from "./ArgusLogo";
 
 interface HeaderProps {
   mode: RuntimeMode;
@@ -8,6 +9,25 @@ interface HeaderProps {
   currentPath: string;
   onNavigate: (path: string) => void;
 }
+
+const ArrowRight: React.FC = () => (
+  <svg
+    className="btn-arrow"
+    width="15"
+    height="15"
+    viewBox="0 0 16 16"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
 
 export const Header: React.FC<HeaderProps> = ({ mode, health, currentPath, onNavigate }) => {
   const onScanRoute = currentPath === "/scan";
@@ -23,19 +43,33 @@ export const Header: React.FC<HeaderProps> = ({ mode, health, currentPath, onNav
     }
   };
 
-  const renderStatusLabel = () => {
+  const renderStatus = () => {
     if (mode !== "local" || !health) return null;
-    if (health.error) return "Engine Attention Required";
-    if (health.ready) return `Ready · ${health.device}`;
-    if (health.progress.total > 0) {
-      return `Loading (${health.progress.loaded}/${health.progress.total})`;
-    }
-    return health.status_msg;
+    const dotClass = health.error
+      ? "status-dot--error"
+      : health.ready
+        ? "status-dot--ready"
+        : "status-dot--loading";
+
+    const label = health.error
+      ? "Attention Required"
+      : health.ready
+        ? `Ready · ${health.device}`
+        : health.progress.total > 0
+          ? `Loading (${health.progress.loaded}/${health.progress.total})`
+          : health.status_msg;
+
+    return (
+      <span className="header-status">
+        <span className={`status-dot ${dotClass}`} />
+        <span>{label}</span>
+      </span>
+    );
   };
 
   return (
     <header className="site-header">
-      <div className="site-header-inner">
+      <div className="container site-header-inner">
         <a
           href="/"
           className="brand-link"
@@ -45,39 +79,47 @@ export const Header: React.FC<HeaderProps> = ({ mode, health, currentPath, onNav
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          <svg width="20" height="20" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-            <rect width="32" height="32" rx="2" fill="#0D5C63" />
-            <circle cx="16" cy="16" r="9" stroke="#F7F8F7" strokeWidth="1.7" />
-            <circle cx="16" cy="16" r="2.8" stroke="#F7F8F7" strokeWidth="1.7" />
-            <line x1="16" y1="3.5" x2="16" y2="8.5" stroke="#F7F8F7" strokeWidth="1.7" />
-            <line x1="16" y1="23.5" x2="16" y2="28.5" stroke="#F7F8F7" strokeWidth="1.7" />
-            <line x1="3.5" y1="16" x2="8.5" y2="16" stroke="#F7F8F7" strokeWidth="1.7" />
-            <line x1="23.5" y1="16" x2="28.5" y2="16" stroke="#F7F8F7" strokeWidth="1.7" />
-          </svg>
-          <span>ARGUS-Scan</span>
-          <span className="brand-divider" aria-hidden="true" />
-          <span className="brand-sub">Retinal Screening</span>
+          <ArgusLogo />
         </a>
 
         <nav className="header-nav" aria-label="Primary navigation">
-          <a href="#pipeline" className="nav-link" onClick={(e) => handleAnchor(e, "pipeline")}>
-            Pipeline
+          <a
+            href="#understanding"
+            className="nav-link"
+            onClick={(e) => handleAnchor(e, "understanding")}
+          >
+            Understanding DR
           </a>
-          <a href="#validation" className="nav-link" onClick={(e) => handleAnchor(e, "validation")}>
+          <a
+            href="#how-it-works"
+            className="nav-link"
+            onClick={(e) => handleAnchor(e, "how-it-works")}
+          >
+            How It Works
+          </a>
+          <a
+            href="#validation"
+            className="nav-link"
+            onClick={(e) => handleAnchor(e, "validation")}
+          >
             Validation
           </a>
-          <a href="#deployment" className="nav-link" onClick={(e) => handleAnchor(e, "deployment")}>
-            Deployment
+          <a
+            href="#install"
+            className="nav-link"
+            onClick={(e) => handleAnchor(e, "install")}
+          >
+            Install
           </a>
         </nav>
 
         <div className="header-actions">
           {mode === "local" && onScanRoute && (
             <>
-              <span className="header-status">{renderStatusLabel()}</span>
+              {renderStatus()}
               <button
                 type="button"
-                className="btn-secondary"
+                className="btn-secondary btn-sm"
                 onClick={() => onNavigate("/")}
               >
                 Overview
@@ -91,7 +133,8 @@ export const Header: React.FC<HeaderProps> = ({ mode, health, currentPath, onNav
               className="btn-primary"
               onClick={() => onNavigate("/scan")}
             >
-              Open Screening Workspace
+              <span>Open Screening Workspace</span>
+              <ArrowRight />
             </button>
           )}
 
@@ -102,7 +145,8 @@ export const Header: React.FC<HeaderProps> = ({ mode, health, currentPath, onNav
               rel="noreferrer"
               className="btn-primary"
             >
-              Get ARGUS-Scan
+              <span>Get ARGUS-Scan</span>
+              <ArrowRight />
             </a>
           )}
         </div>

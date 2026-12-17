@@ -1,28 +1,51 @@
 :root {
-  --bg-canvas: #f7f8f7;
+  /* Daylight surfaces */
+  --bg-canvas: #fafaf8;
   --bg-surface: #ffffff;
-  --bg-subtle: #eff2f1;
-  --bg-darkroom: #0a0d0e;
+  --bg-subtle: #f2f4f3;
 
-  --border: #dce1e0;
-  --border-strong: #bfc8c6;
+  /* Darkroom optical surfaces */
+  --bg-darkroom: #090e11;
+  --bg-darkroom-panel: #10181c;
+  --border-darkroom: rgba(255, 255, 255, 0.11);
+  --ink-darkroom: #f3f6f6;
+  --ink-darkroom-muted: #94a6ad;
 
-  --ink-primary: #11181c;
-  --ink-secondary: #526067;
-  --ink-tertiary: #73828a;
-  --ink-inverse: #f4f6f5;
+  /* Borders & ink */
+  --border: rgba(14, 23, 27, 0.09);
+  --border-strong: rgba(14, 23, 27, 0.17);
+  --ink-primary: #0e171b;
+  --ink-secondary: #485860;
+  --ink-tertiary: #6d7d85;
 
-  --accent: #0d5c63;
-  --accent-hover: #09454b;
-  --accent-tint: #eef5f5;
+  /* Primary clinical accent */
+  --accent: #0b6e68;
+  --accent-hover: #085651;
+  --accent-tint: #eaf4f3;
+  --accent-bright: #2ec4b6;
 
-  --status-routine: #1f6e43;
-  --status-refer: #9a5b13;
-  --status-urgent: #a62626;
+  /* Semantic clinical spectrum */
+  --status-routine: #157347;
+  --status-mild: #2b7a9e;
+  --status-refer: #b86514;
+  --status-severe: #c24124;
+  --status-urgent: #a9232f;
 
-  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Typography */
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --radius: 2px;
-  --container-max: 1240px;
+  /* Geometry & shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-stage: 0 1px 2px rgba(14, 23, 27, 0.04), 0 16px 40px -18px rgba(14, 23, 27, 0.18);
+  --shadow-hover: 0 6px 20px -10px rgba(14, 23, 27, 0.11);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --container-max: 1200px;
 }
