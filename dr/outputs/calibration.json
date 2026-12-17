@@ -1,36 +1,39 @@
 {
-  "model_version": "dr-v1.0.0-demo",
+  "model_version": "dr-v2.0.0-demo",
   "models_loaded": [
     "m1_dinov3_f0",
     "m2_convnext_f0",
     "m2_convnext_f1",
-    "m3_effnet_f0"
+    "m3_effnet_f0",
+    "m3_effnet_f1"
   ],
   "temperatures_ord": {
-    "m1_dinov3_f0": 0.5680135068160648,
-    "m2_convnext_f0": 0.7252151381696286,
+    "m1_dinov3_f0": 0.8127535824898727,
+    "m2_convnext_f0": 1.0612934437929822,
     "m2_convnext_f1": 0.9387742700994629,
-    "m3_effnet_f0": 0.9876841687492948
+    "m3_effnet_f0": 1.1847743624005989,
+    "m3_effnet_f1": 1.0688526385523476
   },
+  "ens_temperature": 0.8198746094172621,
   "stacker_active": true,
   "stacker_diag": {
     "passed": true,
-    "paired_qwk_base": 0.719104258050228,
-    "paired_qwk_stacker": 0.8162683899149125,
-    "paired_qwk_delta": 0.09716413186468442,
-    "paired_auc_base": 0.9444456378998867,
-    "paired_auc_stacker": 0.9520028895908323,
-    "paired_auc_delta": 0.007557251690945677,
-    "single_qwk_base": 0.8576182252029484,
-    "single_qwk_stacker": 0.911887291527592,
-    "single_auc_base": 0.980614695675614,
-    "single_auc_stacker": 0.979988149040388
+    "paired_qwk_base": 0.8166074703712778,
+    "paired_qwk_stacker": 0.8389811117573073,
+    "paired_qwk_delta": 0.022373641386029486,
+    "paired_auc_base": 0.9567981761352591,
+    "paired_auc_stacker": 0.9640036895021648,
+    "paired_auc_delta": 0.007205513366905669,
+    "single_qwk_base": 0.9291697895639197,
+    "single_qwk_stacker": 0.9288918659816622,
+    "single_auc_base": 0.9868789477902088,
+    "single_auc_stacker": 0.9855530002598468
   },
-  "tau_q": 0.23090709745883942,
-  "t_ref": 0.7507809996604919,
-  "t_vt": 0.10248900204896927,
-  "aps_q_hat": 0.9334162473678589,
-  "sigma_thr": 0.7433167695999146,
-  "ood_thr": 14.8558349609375,
-  "calibration_hash": "sha256:51e8a2ef3c7b6c06a990bd6853c5fc6f4ade66fbf3f6236067dd4a742833526f"
+  "tau_q": 0.23090708255767822,
+  "t_ref": 0.7393010258674622,
+  "t_vt": 0.18306100368499756,
+  "aps_q_hat": 0.7998530593785372,
+  "sigma_thr": 0.4983353316783905,
+  "ood_thr": 32.05720901489258,
+  "calibration_hash": "sha256:21d458d7d7d8ea878d108ee93e03fca1dfed0d9cf084a46cb7b0a085b8daa478"
 }

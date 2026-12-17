@@ -1,0 +1,23 @@
+{
+  "id": "frostyanand/argus-dr-iqa-and-m2-fold0",
+  "title": "ARGUS DR IQA and M2 Fold0",
+  "code_file": "argus-dr-iqa-and-m2-fold0.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "frostyanand/argus-dr-demo-512",
+    "frostyanand/argus-dr-code",
+    "frostyanand/argus-dr-v1-ckpts"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

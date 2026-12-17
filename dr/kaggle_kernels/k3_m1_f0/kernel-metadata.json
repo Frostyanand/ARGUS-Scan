@@ -1,0 +1,22 @@
+{
+  "id": "anuraganandsrm/argus-dr-m1-dinov3-fold0",
+  "title": "ARGUS DR M1 DINOv3 Fold0",
+  "code_file": "argus-dr-m1-dinov3-fold0.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "anuraganandsrm/argus-dr-demo-512",
+    "anuraganandsrm/argus-dr-code"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}

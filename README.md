@@ -12,15 +12,19 @@ ARGUS-Scan executes a calibrated three-stage screening pipeline entirely on loca
 
 ## Validation Summary (Frozen Operating Thresholds)
 
-| Cohort | N | QWK (95% CI) | rDR AUROC (95% CI) | Sens @ `t_ref` | Spec @ `t_ref` | ECE | PDR Auto-Clear |
-|---|---:|---|---|---|---|---|---|
-| Internal Multi-Center Test | 8,899 | 0.869 (0.859–0.878) | 0.968 (0.964–0.972) | 70.7% | 98.4% | 0.028 | 1 / 445 |
-| Messidor-2 (External) | 1,726 | 0.860 (0.839–0.879) | 0.983 (0.977–0.988) | 85.9% | 96.7% | 0.060 | 0 / 35 |
-| IDRiD (External) | 508 | 0.812 (0.779–0.844) | 0.969 (0.956–0.981) | 84.7% | 97.9% | 0.044 | 0 / 62 |
+| Cohort | N | QWK (95% CI) | rDR AUROC (95% CI) | Sens @ `t_ref` | Spec @ `t_ref` | ECE | Abstain % | PDR Auto-Clear |
+|---|---:|---|---|---|---|---|---|---|
+| Internal Multi-Center Test | 8,899 | 0.883 (0.873–0.892) | 0.972 (0.968–0.976) | 72.9% *(93.1% @ 90% spec)* | 98.4% | 0.031 | 13.0% | 3 / 445 |
+| Messidor-2 (External) | 1,726 | 0.871 (0.853–0.887) | 0.985 (0.980–0.989) | 84.4% *(95.2% @ 90% spec)* | 97.9% | 0.043 | 20.6% | 0 / 35 |
+| IDRiD (External) | 508 | 0.820 (0.788–0.849) | 0.976 (0.964–0.985) | 88.1% | 96.3% | 0.044 | 24.0% | 0 / 62 |
 
 - **Unseen EyeQ Quality Gate (n = 6,957):** 91.4% accuracy, 87.8% reject recall.
-- **DDR Lesion Localization (n = 222):** 3.20× Grad-CAM energy enrichment inside ground-truth lesion masks.
+- **DDR Lesion Localization (n = 222):** 3.18× Grad-CAM energy enrichment inside ground-truth lesion masks.
+- **DDR Causal Lesion Occlusion (n = 203):** `+0.2428` referable-score drop when occluding lesions vs `-0.0402` on rotated control masks (`6.04×`).
+- **Messidor-2 2-Half Site Recalibration Sim:** `0.985` AUROC, `91.1%` sensitivity, `95.6%` specificity.
 - **Synthetic Cataract Blur Stress Test (`σ = 8.0`, n = 500):** 100.0% rejected at Gate 1, 0.0% silent referable miss.
+
+For full v1 (`dr-v1.0.0-demo`) vs. v2 (`dr-v2.0.0-demo`) training logs, per-model metrics, and ablation comparisons, see [docs/RUN_HISTORY_V1_AND_V2.md](docs/RUN_HISTORY_V1_AND_V2.md).
 
 ---
 
@@ -43,7 +47,7 @@ ARGUS-Scan executes a calibrated three-stage screening pipeline entirely on loca
 
 ## Model Weights Hosting
 
-Model weights (~2.17 GB) are excluded from Git and hosted externally as a ZIP archive containing:
+Model weights (`dr-v2.0.0-demo`) are excluded from Git and hosted externally as a ZIP archive containing:
 
 - `iqa_ema.pt`
 - `cal_artifacts.pkl`
@@ -51,6 +55,7 @@ Model weights (~2.17 GB) are excluded from Git and hosted externally as a ZIP ar
 - `m2_convnext_f0_ema.pt`
 - `m2_convnext_f1_ema.pt`
 - `m3_effnet_f0_ema.pt`
+- `m3_effnet_f1_ema.pt`
 
 Set `GDRIVE_MODEL_ZIP_URL` in [scripts/download_models.py](scripts/download_models.py) to the shared Google Drive ZIP link (or extract an existing local ZIP via `python scripts\download_models.py --local-zip <path>`).
 

@@ -1,0 +1,22 @@
+{
+  "id": "anuraganandsrm/argus-dr-m2-convnext-fold1",
+  "title": "ARGUS DR M2 ConvNeXt Fold1",
+  "code_file": "argus-dr-m2-convnext-fold1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "gpu"
+  ],
+  "dataset_sources": [
+    "anuraganandsrm/argus-dr-demo-512",
+    "anuraganandsrm/argus-dr-code"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": [],
+  "machine_shape": "NvidiaTeslaT4"
+}
