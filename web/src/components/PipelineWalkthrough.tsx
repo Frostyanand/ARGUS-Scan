@@ -46,7 +46,7 @@ const STEPS: PipelineStep[] = [
       "If the calibrated conformal grade set straddles the referral boundary, if ensemble members disagree beyond tolerance, or if Mahalanobis distance flags atypical retinal features, ARGUS-Scan abstains cleanly and routes the case to a human grader.",
     stats: [
       { value: "0 / 97", label: "Proliferative DR cases auto-cleared across Messidor-2 & IDRiD" },
-      { value: "97.9%", label: "Specificity on IDRiD external grading at frozen thresholds" },
+      { value: "97.9%", label: "Specificity on Messidor-2 external grading at frozen thresholds" },
     ],
   },
 ];

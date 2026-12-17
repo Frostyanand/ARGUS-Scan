@@ -358,7 +358,7 @@ export const Landing: React.FC<LandingProps> = ({ mode, health, onNavigate }) =>
             </div>
           </div>
 
-          <div className="table-wrap">
+          <div className="table-wrap table-wrap--desktop">
             <table className="clinical-table">
               <thead>
                 <tr>
@@ -391,6 +391,46 @@ export const Landing: React.FC<LandingProps> = ({ mode, health, onNavigate }) =>
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div className="cohort-cards-mobile" aria-label="Validation benchmark summary by cohort">
+            {COHORT_BENCHMARKS.map((row) => (
+              <article className="cohort-card" key={row.cohort}>
+                <div className="cohort-card-head">
+                  <div>
+                    <div className="cohort-card-title">{row.cohort}</div>
+                    <div className="cohort-card-source">{row.setting}</div>
+                  </div>
+                  <span className="cohort-card-n mono">n = {row.n.toLocaleString()}</span>
+                </div>
+                <div className="cohort-card-grid">
+                  <div className="cohort-stat">
+                    <span className="cohort-stat-label">QWK (95% CI)</span>
+                    <span className="cohort-stat-val mono">{row.qwk}</span>
+                  </div>
+                  <div className="cohort-stat">
+                    <span className="cohort-stat-label">rDR AUROC (95% CI)</span>
+                    <span className="cohort-stat-val mono">{row.auroc}</span>
+                  </div>
+                  <div className="cohort-stat">
+                    <span className="cohort-stat-label">Sensitivity</span>
+                    <span className="cohort-stat-val mono">{row.sens}</span>
+                  </div>
+                  <div className="cohort-stat">
+                    <span className="cohort-stat-label">Specificity</span>
+                    <span className="cohort-stat-val mono">{row.spec}</span>
+                  </div>
+                  <div className="cohort-stat">
+                    <span className="cohort-stat-label">Calibration (ECE)</span>
+                    <span className="cohort-stat-val mono">{row.ece}</span>
+                  </div>
+                  <div className="cohort-stat">
+                    <span className="cohort-stat-label">PDR Auto-Clear</span>
+                    <span className="cohort-stat-val mono">{row.pdrAutoClear}</span>
+                  </div>
+                </div>
+              </article>
+            ))}
           </div>
 
           <div className="metric-legend">
@@ -500,7 +540,7 @@ export const Landing: React.FC<LandingProps> = ({ mode, health, onNavigate }) =>
             </div>
           </div>
 
-          <div style={{ marginTop: "32px", display: "flex", alignItems: "center", gap: "18px" }}>
+          <div className="install-cta-row">
             {mode === "local" ? (
               <button
                 type="button"

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { GITHUB_REPO_URL } from "../config";
 import type { HealthState, RuntimeMode } from "../types/api";
 import { ArgusLogo } from "./ArgusLogo";
@@ -30,9 +30,15 @@ const ArrowRight: React.FC = () => (
 );
 
 export const Header: React.FC<HeaderProps> = ({ mode, health, currentPath, onNavigate }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
   const onScanRoute = currentPath === "/scan";
 
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [currentPath]);
+
   const handleAnchor = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
+    setMenuOpen(false);
     if (onScanRoute) {
       e.preventDefault();
       onNavigate("/");
@@ -116,7 +122,7 @@ export const Header: React.FC<HeaderProps> = ({ mode, health, currentPath, onNav
         <div className="header-actions">
           {mode === "local" && onScanRoute && (
             <>
-              {renderStatus()}
+              <span className="header-status-desktop">{renderStatus()}</span>
               <button
                 type="button"
                 className="btn-secondary btn-sm"
@@ -130,10 +136,11 @@ export const Header: React.FC<HeaderProps> = ({ mode, health, currentPath, onNav
           {mode === "local" && !onScanRoute && (
             <button
               type="button"
-              className="btn-primary"
+              className="btn-primary header-cta"
               onClick={() => onNavigate("/scan")}
             >
-              <span>Open Screening Workspace</span>
+              <span className="header-cta-full">Open Screening Workspace</span>
+              <span className="header-cta-short">Open Scan</span>
               <ArrowRight />
             </button>
           )}
@@ -143,14 +150,84 @@ export const Header: React.FC<HeaderProps> = ({ mode, health, currentPath, onNav
               href={GITHUB_REPO_URL}
               target="_blank"
               rel="noreferrer"
-              className="btn-primary"
+              className="btn-primary header-cta"
             >
-              <span>Get ARGUS-Scan</span>
+              <span className="header-cta-full">Get ARGUS-Scan</span>
+              <span className="header-cta-short">Get App</span>
               <ArrowRight />
             </a>
           )}
+
+          <button
+            type="button"
+            className={`mobile-menu-btn ${menuOpen ? "is-open" : ""}`}
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              {menuOpen ? (
+                <path
+                  d="M5 5L15 15M15 5L5 15"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              ) : (
+                <path
+                  d="M3 5.5H17M3 10H17M3 14.5H17"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <nav
+          id="mobile-nav-drawer"
+          className="mobile-nav-drawer"
+          aria-label="Mobile navigation"
+        >
+          <div className="container mobile-nav-inner">
+            <a
+              href="#understanding"
+              className="mobile-nav-link"
+              onClick={(e) => handleAnchor(e, "understanding")}
+            >
+              Understanding DR
+            </a>
+            <a
+              href="#how-it-works"
+              className="mobile-nav-link"
+              onClick={(e) => handleAnchor(e, "how-it-works")}
+            >
+              How It Works
+            </a>
+            <a
+              href="#validation"
+              className="mobile-nav-link"
+              onClick={(e) => handleAnchor(e, "validation")}
+            >
+              Validation
+            </a>
+            <a
+              href="#install"
+              className="mobile-nav-link"
+              onClick={(e) => handleAnchor(e, "install")}
+            >
+              Install
+            </a>
+            {mode === "local" && health && (
+              <div className="mobile-nav-status">{renderStatus()}</div>
+            )}
+          </div>
+        </nav>
+      )}
     </header>
   );
 };

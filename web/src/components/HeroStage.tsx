@@ -69,8 +69,8 @@ export const HeroStage: React.FC = () => {
 
   return (
     <div className="hero-stage" id="interactive-preview">
-      <div className="stage-toolbar">
-        <div className="dark-tab-group" role="tablist" aria-label="Sample retinal scans">
+      <div className="stage-toolbar stage-toolbar--hero">
+        <div className="dark-tab-group stage-sample-tabs" role="tablist" aria-label="Sample retinal scans">
           {DEMO_CASES.map((item, idx) => (
             <button
               key={item.id}
@@ -85,7 +85,7 @@ export const HeroStage: React.FC = () => {
           ))}
         </div>
 
-        <div className="dark-tab-group" role="tablist" aria-label="Display mode">
+        <div className="dark-tab-group stage-mode-tabs" role="tablist" aria-label="Display mode">
           <button
             type="button"
             role="tab"
@@ -199,7 +199,7 @@ export const HeroStage: React.FC = () => {
           </div>
 
           <div className="stage-foot-note">
-            <span>3.20× DDR lesion enrichment vs. baseline</span>
+            <span>3.18× DDR lesion enrichment vs. baseline</span>
             <span>Runs 100% locally via ARGUS-Scan.exe</span>
           </div>
         </div>

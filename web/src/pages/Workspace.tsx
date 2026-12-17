@@ -101,10 +101,10 @@ export const Workspace: React.FC<WorkspaceProps> = ({ mode, checking, health, on
 
   if (mode !== "local") {
     return (
-      <div className="container workspace-wrap" style={{ paddingTop: "56px" }}>
-        <div className="rail-panel" style={{ maxWidth: "620px", margin: "0 auto", padding: "32px" }}>
+      <div className="container workspace-wrap gate-wrap">
+        <div className="rail-panel gate-card">
           <div className="eyebrow">Local Workstation Required</div>
-          <h1 style={{ fontFamily: "var(--font-display)", fontSize: "24px", fontWeight: 700, marginBottom: "12px" }}>
+          <h1 className="gate-title">
             Screening inference runs locally on your computer.
           </h1>
           <p className="feature-copy" style={{ marginBottom: "24px" }}>
@@ -112,7 +112,7 @@ export const Workspace: React.FC<WorkspaceProps> = ({ mode, checking, health, on
             ARGUS-Scan executes all models on local hardware. Clone the repository and run{" "}
             <span className="mono">setup.bat</span> followed by <span className="mono">ARGUS-Scan.exe</span>.
           </p>
-          <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
+          <div className="gate-actions">
             <a href={GITHUB_REPO_URL} target="_blank" rel="noreferrer" className="btn-primary">
               Get ARGUS-Scan on GitHub
             </a>
@@ -389,8 +389,12 @@ export const Workspace: React.FC<WorkspaceProps> = ({ mode, checking, health, on
 
               {availableTabs.length > 0 && (
                 <div className="viewport-box">
-                  <div className="stage-toolbar">
-                    <div className="dark-tab-group" role="tablist" aria-label="Processed retinal views">
+                  <div className="stage-toolbar stage-toolbar--workspace">
+                    <div
+                      className="dark-tab-group workspace-tabs"
+                      role="tablist"
+                      aria-label="Processed retinal views"
+                    >
                       {availableTabs.map((t) => (
                         <button
                           key={t.key}
@@ -583,9 +587,7 @@ export const Workspace: React.FC<WorkspaceProps> = ({ mode, checking, health, on
                     </div>
                   )}
 
-                  <div
-                    style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}
-                  >
+                  <div className="appendix-bar">
                     <span className="mono" style={{ fontSize: "12px", color: "var(--ink-secondary)" }}>
                       Structured Decision Payload
                     </span>
