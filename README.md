@@ -32,8 +32,8 @@ For full v1 (`dr-v1.0.0-demo`) vs. v2 (`dr-v2.0.0-demo`) training logs, per-mode
 
 1. **Clone the repository**
    ```bat
-   git clone https://github.com/Frostyanand/Project-ARGUS.git
-   cd Project-ARGUS
+   git clone https://github.com/Frostyanand/ARGUS-Scan.git
+   cd ARGUS-Scan
    ```
 2. **Run one-click setup**
    ```bat
