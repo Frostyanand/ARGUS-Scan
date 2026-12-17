@@ -54,6 +54,7 @@ REQUIRED_MODEL_FILES = [
     "m2_convnext_f0_ema.pt",
     "m2_convnext_f1_ema.pt",
     "m3_effnet_f0_ema.pt",
+    "m3_effnet_f1_ema.pt",
 ]
 
 STATE: dict[str, Any] = {

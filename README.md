@@ -57,7 +57,7 @@ Model weights (`dr-v2.0.0-demo`) are excluded from Git and hosted externally as 
 - `m3_effnet_f0_ema.pt`
 - `m3_effnet_f1_ema.pt`
 
-Set `GDRIVE_MODEL_ZIP_URL` in [scripts/download_models.py](scripts/download_models.py) to the shared Google Drive ZIP link (or extract an existing local ZIP via `python scripts\download_models.py --local-zip <path>`).
+`setup.bat` automatically downloads and verifies the hosted `2.16 GB` v2 archive via [scripts/download_models.py](scripts/download_models.py). To use a custom mirror or offline copy, set `ARGUS_MODELS_ZIP_URL` or run `python scripts\download_models.py --local-zip <path>`.
 
 ---
 

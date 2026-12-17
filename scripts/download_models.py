@@ -9,8 +9,8 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-# Replace REPLACE_WITH_GOOGLE_DRIVE_FILE_ID once the model archive is uploaded to Google Drive.
-GDRIVE_MODEL_ZIP_URL = "https://drive.google.com/file/d/REPLACE_WITH_GOOGLE_DRIVE_FILE_ID/view?usp=sharing"
+# Public Google Drive archive containing the 7 v2 model files + calibration.json.
+GDRIVE_MODEL_ZIP_URL = "https://drive.google.com/file/d/1_brPnrezzte3h3T2h7uOnogY-Whea5vp/view?usp=sharing"
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 MODELS_DIR = REPO_ROOT / "dr" / "outputs" / "models"
@@ -23,6 +23,7 @@ REQUIRED_MODELS: dict[str, int] = {
     "m2_convnext_f0_ema.pt": 150 * 1024 * 1024,
     "m2_convnext_f1_ema.pt": 150 * 1024 * 1024,
     "m3_effnet_f0_ema.pt": 100 * 1024 * 1024,
+    "m3_effnet_f1_ema.pt": 100 * 1024 * 1024,
 }
 
 
@@ -100,7 +101,7 @@ def main() -> int:
             print(
                 "[ARGUS Setup] Model archive URL is currently a placeholder.\n"
                 "  Update GDRIVE_MODEL_ZIP_URL in scripts/download_models.py (or set ARGUS_MODELS_ZIP_URL)\n"
-                "  with the shared Google Drive zip URL containing the 6 files for dr/outputs/models/,\n"
+                "  with the shared Google Drive zip URL containing the 7 files for dr/outputs/models/,\n"
                 "  or pass --local-zip <path-to-models.zip>.",
                 file=sys.stderr,
             )
