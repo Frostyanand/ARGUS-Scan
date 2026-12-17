@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ARGUS — Diabetic Retinopathy Screening & Grading</title>
+  <style>
+    :root {
+      --bg: #0b111e; --card: #121b2e; --border: #24324d; --text: #e8eef9; --muted: #93a4c3;
+      --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --danger: #ef4444; --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { padding: 16px 28px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: #0e1729; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(56,189,248,0.15); color: var(--accent); border: 1px solid rgba(56,189,248,0.35); }
+    nav button { background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 7px 14px; border-radius: 8px; cursor: pointer; margin-left: 8px; font-weight: 500; }
+    nav button.active { background: var(--accent); color: #061224; border-color: var(--accent); }
+    main { max-width: 1360px; margin: 22px auto; padding: 0 22px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: 360px 1fr; gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 1024px) { .grid-2, .grid-4, .grid-3 { grid-template-columns: 1fr; } }
+    h2, h3 { margin: 0 0 12px 0; font-size: 16px; }
+    .sample-btn { display: block; width: 100%; text-align: left; background: #0f182a; color: var(--text); border: 1px solid var(--border); padding: 9px 12px; border-radius: 8px; margin-bottom: 8px; cursor: pointer; font-size: 13px; }
+    .sample-btn:hover { border-color: var(--accent); }
+    .dropzone { border: 2px dashed var(--border); border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; background: #0d1526; margin-bottom: 12px; }
+    .dropzone:hover { border-color: var(--accent); }
+    .img-box { background: #080d17; border: 1px solid var(--border); border-radius: 8px; padding: 8px; text-align: center; }
+    .img-box img { width: 100%; max-height: 240px; object-fit: contain; border-radius: 6px; }
+    .img-cap { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+    .pill-ok { background: rgba(34,197,94,0.16); color: var(--ok); }
+    .pill-warn { background: rgba(245,158,11,0.16); color: var(--warn); }
+    .pill-danger { background: rgba(239,68,68,0.18); color: var(--danger); }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 13px; }
+    .bar-track { flex: 1; background: #0b111e; height: 10px; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; }
+    pre { background: #070b14; border: 1px solid var(--border); border-radius: 8px; padding: 12px; overflow: auto; font-size: 12px; max-height: 260px; }
+    .hidden { display: none; }
+    .fig-card img { width: 100%; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <strong style="font-size:18px;">ARGUS Retinal Screening System</strong>
+    <span id="hdrMeta" class="badge">Loading models...</span>
+  </div>
+  <nav>
+    <button id="tabLiveBtn" class="active" onclick="switchTab('live')">Live Screening Demo</button>
+    <button id="tabBenchBtn" onclick="switchTab('bench')">Benchmarks &amp; Audit Figures</button>
+  </nav>
+</header>
+
+<main>
+  <section id="tabLive" class="grid-2">
+    <div>
+      <div class="card">
+        <h3>1. Input Fundus Photograph</h3>
+        <div class="dropzone" onclick="document.getElementById('fileInput').click()">
+          <input id="fileInput" type="file" accept="image/*" style="display:none" onchange="uploadFile(this.files[0])" />
+          <strong>Click or drop a retinal image</strong><br/>
+          <span style="font-size:12px;color:var(--muted)">Runs Gate 1 IQA &rarr; Multi-Family 8-View TTA &rarr; Stage C Stacker &rarr; Gate 2 Conformal/OOD</span>
+        </div>
+        <label style="font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+          <input id="ttaToggle" type="checkbox" checked /> Full 8-View Dihedral TTA (uncheck for 1-view quick mode)
+        </label>
+        <h3 style="margin-top:8px;">Or Test Curated Held-Out Samples</h3>
+        <div id="sampleList"></div>
+      </div>
+    </div>
+
+    <div>
+      <div id="emptyPrompt" class="card" style="text-align:center;padding:50px;color:var(--muted);">
+        Select a held-out sample on the left or upload a fundus image to run live screening.
+      </div>
+      <div id="resultPane" class="hidden">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div>
+              <div id="truthLine" style="font-size:12px;color:var(--muted);margin-bottom:4px;"></div>
+              <h2 id="resTitle" style="margin:0;font-size:20px;"></h2>
+            </div>
+            <div id="triageBadge"></div>
+          </div>
+          <div id="abstainReasons" style="margin-top:8px;font-size:13px;color:var(--warn);"></div>
+        </div>
+
+        <div class="card">
+          <h3>Pipeline Interpretability Views</h3>
+          <div class="grid-4" id="visualGrid"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3>Gate 1 &amp; Clinical Risk</h3>
+            <div id="riskStats" style="font-size:13px;"></div>
+          </div>
+          <div class="card">
+            <h3>ICDR Grade Distribution (Calibrated)</h3>
+            <div id="gradeBars"></div>
+          </div>
+          <div class="card">
+            <h3>Gate 2 Uncertainty &amp; Conformal APS</h3>
+            <div id="uncertStats" style="font-size:13px;"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Per-Family Member Breakdown (DINOv3-L + ConvNeXt-B + Graham EfficientNetV2-M)</h3>
+          <table id="memberTable"></table>
+        </div>
+
+        <div class="card">
+          <h3>Clinical Decision JSON (Part J.7 Schema)</h3>
+          <pre id="rawJson"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tabBench" class="hidden">
+    <div class="card">
+      <h3>Held-Out Benchmarks (Frozen Set C Calibration)</h3>
+      <div style="overflow:auto;"><table id="benchTable"></table></div>
+    </div>
+    <div class="card">
+      <h3>Safety, Site Recalibration &amp; Shortcut Audits</h3>
+      <div id="auditSummary" style="font-size:14px;"></div>
+    </div>
+    <div id="figuresGrid" class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));"></div>
+  </section>
+</main>
+
+<script>
+const GRADES = ["0: No DR", "1: Mild NPDR", "2: Moderate NPDR", "3: Severe NPDR", "4: PDR"];
+
+function switchTab(t) {
+  document.getElementById("tabLive").classList.toggle("hidden", t !== "live");
+  document.getElementById("tabBench").classList.toggle("hidden", t !== "bench");
+  document.getElementById("tabLiveBtn").classList.toggle("active", t === "live");
+  document.getElementById("tabBenchBtn").classList.toggle("active", t === "bench");
+  if (t === "bench" && !window._benchLoaded) loadBenchmarks();
+}
+
+async function init() {
+  const res = await fetch("/api/samples");
+  const data = await res.json();
+  if (data.ready) {
+    document.getElementById("hdrMeta").textContent = `${data.model_version} | ${data.models_loaded.length} Graders + IQA | ${data.device}`;
+  } else {
+    document.getElementById("hdrMeta").textContent = `${data.status_msg} (${data.device})`;
+    setTimeout(init, 2500);
+  }
+  const list = document.getElementById("sampleList");
+  if (!list.children.length) {
+    for (const s of data.samples) {
+      const btn = document.createElement("button");
+      btn.className = "sample-btn";
+      btn.innerHTML = `<strong>${s.label}</strong><br><span style="font-size:11px;color:var(--muted)">${s.dataset}</span>`;
+      btn.onclick = () => runSample(s.id);
+      list.appendChild(btn);
+    }
+  }
+}
+
+async function runSample(sampleId) {
+  const fd = new FormData();
+  fd.append("sample_id", sampleId);
+  fd.append("tta_views", document.getElementById("ttaToggle").checked ? "8" : "1");
+  await callPredict(fd);
+}
+
+async function uploadFile(file) {
+  if (!file) return;
+  const fd = new FormData();
+  fd.append("file", file);
+  fd.append("tta_views", document.getElementById("ttaToggle").checked ? "8" : "1");
+  await callPredict(fd);
+}
+
+async function callPredict(fd) {
+  document.getElementById("emptyPrompt").textContent = "Running Gate 1 IQA + Multi-Family TTA Ensemble + Grad-CAM...";
+  document.getElementById("emptyPrompt").classList.remove("hidden");
+  document.getElementById("resultPane").classList.add("hidden");
+  const res = await fetch("/api/predict", { method: "POST", body: fd });
+  const data = await res.json();
+  renderPrediction(data);
+}
+
+function renderPrediction(data) {
+  document.getElementById("emptyPrompt").classList.add("hidden");
+  document.getElementById("resultPane").classList.remove("hidden");
+  const d = data.decision;
+  const m = data.meta || {};
+  const truth = m.truth ? `Ground Truth: ${m.truth.label} | ` : "";
+  document.getElementById("truthLine").textContent = `${truth}Device: ${m.device} | Latency: ${m.latency_ms} ms | TTA: ${m.tta_views || 1}x`;
+
+  const gradeText = d.grade !== undefined ? `ICDR Grade ${d.grade}${d.grade_flagged ? " (Flagged)" : ""}` : `Ungradable (${d.ungradable_reason})`;
+  document.getElementById("resTitle").textContent = `${d.image_uid} — ${gradeText}`;
+
+  let pillCls = "pill-ok", triageLabel = d.triage.toUpperCase();
+  if (d.triage === "urgent_refer" || d.triage === "recapture") pillCls = "pill-danger";
+  else if (d.triage === "refer" || d.triage === "human_grader") pillCls = "pill-warn";
+  document.getElementById("triageBadge").innerHTML = `<span class="pill ${pillCls}">Status: ${d.status.toUpperCase()} &rarr; ${triageLabel}</span>`;
+
+  const reasons = data.abstain_reasons || [];
+  document.getElementById("abstainReasons").textContent = reasons.length ? `Gate 2 Triggers: ${reasons.join(", ")}` : "";
+
+  const vis = data.visuals || {};
+  const panels = [
+    ["raw_b64", "Original Image"],
+    ["fov_b64", "FOV Cropped (512px)"],
+    ["graham_b64", "Ben Graham Contrast (M3 Input)"],
+    ["gradcam_b64", "M2 ConvNeXt-B Grad-CAM Heatmap"],
+  ];
+  document.getElementById("visualGrid").innerHTML = panels
+    .filter(([k]) => vis[k])
+    .map(([k, lbl]) => `<div class="img-box"><img src="${vis[k]}"/><div class="img-cap">${lbl}</div></div>`)
+    .join("");
+
+  const q = d.quality || {};
+  document.getElementById("riskStats").innerHTML = `
+    <p><strong>IQA Probabilities:</strong> Good ${(q.good*100||0).toFixed(1)}% | Usable ${(q.usable*100||0).toFixed(1)}% | Reject ${(q.reject*100||0).toFixed(1)}%</p>
+    <p><strong>Referable DR (p_ref):</strong> ${d.p_referable !== undefined ? (d.p_referable*100).toFixed(1)+"%" : "N/A"} (${d.referable ? "REFERABLE" : "No rDR"})</p>
+    <p><strong>Sight-Threatening (p_vtDR):</strong> ${d.p_vtdr !== undefined ? (d.p_vtdr*100).toFixed(1)+"%" : "N/A"} (${d.vtdr ? "vtDR" : "Negative"})</p>
+    <p><strong>Stacker Score s*:</strong> ${data.continuous_score ?? "N/A"}</p>
+  `;
+
+  const probs = d.grade_probs || [0,0,0,0,0];
+  document.getElementById("gradeBars").innerHTML = probs.map((p, i) => `
+    <div class="bar-row">
+      <span style="width:110px;">${GRADES[i]}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${(p*100).toFixed(1)}%"></div></div>
+      <span style="width:45px;text-align:right;">${(p*100).toFixed(1)}%</span>
+    </div>
+  `).join("");
+
+  const u = d.uncertainty || {};
+  document.getElementById("uncertStats").innerHTML = `
+    <p><strong>Conformal APS Grade Set:</strong> [${(u.conformal_set || []).join(", ")}]</p>
+    <p><strong>Ensemble Dispersion (&sigma;_s):</strong> ${u.sigma_s ?? "N/A"}</p>
+    <p><strong>M1 Mahalanobis OOD Score:</strong> ${u.ood_score ?? "N/A"}</p>
+  `;
+
+  const pm = data.per_model || {};
+  let tbl = "<tr><th>Model Member</th><th>Score s_m</th><th>Pred Grade</th><th>P(rDR)</th><th>Grade Probs</th></tr>";
+  for (const [k, v] of Object.entries(pm)) {
+    tbl += `<tr><td>${k}</td><td>${v.score}</td><td>${v.grade}</td><td>${(v.p_referable*100).toFixed(1)}%</td><td>[${v.grade_probs.join(", ")}]</td></tr>`;
+  }
+  document.getElementById("memberTable").innerHTML = Object.keys(pm).length ? tbl : "<tr><td>Stopped at Gate 1 IQA</td></tr>";
+  document.getElementById("rawJson").textContent = JSON.stringify(d, null, 2);
+}
+
+async function loadBenchmarks() {
+  window._benchLoaded = true;
+  const res = await fetch("/api/benchmarks");
+  const data = await res.json();
+  const s = data.summary || {};
+  const coh = s.cohorts || {};
+  let html = "<tr><th>Cohort</th><th>N</th><th>QWK (95% CI)</th><th>rDR AUROC (95% CI)</th><th>Sens @ t_ref</th><th>Spec @ t_ref</th><th>Sens@90%Spec</th><th>ECE</th><th>Abstain %</th><th>G4 Auto-Clear</th></tr>";
+  for (const [k, r] of Object.entries(coh)) {
+    const qb = r.bootstrap.qwk, ab = r.bootstrap.rdr_auroc;
+    html += `<tr><td>${k}</td><td>${r.n_eval_a}</td><td>${r.grading.qwk.toFixed(3)} (${qb[1].toFixed(3)}–${qb[2].toFixed(3)})</td><td>${r.rdr.auroc.toFixed(3)} (${ab[1].toFixed(3)}–${ab[2].toFixed(3)})</td><td>${r.rdr.sens.toFixed(3)}</td><td>${r.rdr.spec.toFixed(3)}</td><td>${r.rdr.sens_at_90spec.toFixed(3)}</td><td>${r.rdr.ece.toFixed(3)}</td><td>${(r.abstain_rate*100).toFixed(1)}%</td><td>${r.g4_autocleared_count}/${r.g4_total}</td></tr>`;
+  }
+  document.getElementById("benchTable").innerHTML = html;
+
+  const g2 = s.iqa_gate_g2 || {}, m2r = s.messidor2_recalibration_sim || {}, gc = s.gradcam_audit || {};
+  document.getElementById("auditSummary").innerHTML = `
+    <p><strong>Gate 1 IQA (Unseen EyeQ, n=${g2.eyeq_unseen_n}):</strong> Acc = ${(g2.eyeq_acc||0).toFixed(4)}, Reject Recall = ${(g2.eyeq_reject_recall||0).toFixed(4)}</p>
+    <p><strong>Messidor-2 2-Half Site Recalibration Sim:</strong> AUROC = ${(m2r.auroc||0).toFixed(3)}, Sens = ${(m2r.sens||0).toFixed(3)}, Spec = ${(m2r.spec||0).toFixed(3)}</p>
+    <p><strong>Grad-CAM DDR Lesion Energy (n=${gc.n_ddr_seg||0}):</strong> ${(gc.lesion_enrichment_x||0).toFixed(2)}x enrichment (${(gc.mean_lesion_energy_ratio||0).toFixed(4)} vs ${(gc.mean_random_mask_baseline||0).toFixed(4)})</p>
+    <p><strong>Lesion Occlusion Drop (n=${gc.occlusion_n||0}):</strong> Lesion fill drop = ${(gc.occlusion_mean_drop_lesion||0).toFixed(4)} vs Control = ${(gc.occlusion_mean_drop_random||0).toFixed(4)}</p>
+    <p><strong>M1 Linear Probe Domain Accuracy:</strong> ${(s.m1_linear_probe_acc||0).toFixed(4)}</p>
+  `;
+  document.getElementById("figuresGrid").innerHTML = (data.figures || [])
+    .map(f => `<div class="card fig-card"><h3>${f}</h3><img src="/figures/${f}" /></div>`)
+    .join("");
+}
+
+init();
+</script>
+</body>
+</html>

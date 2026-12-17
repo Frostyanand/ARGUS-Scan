@@ -1,0 +1,43 @@
+# Sensitive credentials & local config (NEVER commit)
+kaggle_accounts.json
+rclone.conf
+.env
+.env.*
+
+# Datasets, research docs & staging directories
+/data/
+/Research/
+dr/cache_512/
+dr/outputs/kaggle/
+dr/outputs/qa/
+dr/_code_stage/
+dr/_v1_ckpts_stage/
+
+# Model weights & archives (downloaded via setup.bat / download_models.py)
+dr/outputs/models/
+*.pt
+*.pth
+*.ckpt
+*.pkl
+*.npz
+*.parquet
+*.zip
+
+# Python environments & caches
+.venv/
+venv/
+dr/.venv_gpu/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node dependencies (web/dist IS tracked for zero-Node local workstations)
+web/node_modules/
+web/.vite/
+*.tsbuildinfo
+
+# Logs & temporary files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
