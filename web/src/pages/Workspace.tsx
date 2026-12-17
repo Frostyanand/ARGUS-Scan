@@ -1,7 +1,7 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import { RetinalCurtainViewer } from "../components/RetinalCurtainViewer";
 import { GITHUB_REPO_URL } from "../config";
-import type { HealthState, PredictResponse, RuntimeMode, SampleItem, SamplesResponse } from "../types/api";
+import type { HealthState, PredictResponse, RuntimeMode } from "../types/api";
 
 interface WorkspaceProps {
   mode: RuntimeMode;
@@ -79,32 +79,14 @@ function getTriageDisplay(res: PredictResponse) {
 }
 
 export const Workspace: React.FC<WorkspaceProps> = ({ mode, checking, health, onNavigate }) => {
-  const [samples, setSamples] = useState<SampleItem[]>([]);
   const [ttaViews, setTtaViews] = useState<8 | 1>(8);
   const [dragActive, setDragActive] = useState(false);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [selectedSampleId, setSelectedSampleId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [result, setResult] = useState<PredictResponse | null>(null);
   const [activeTab, setActiveTab] = useState<ViewportTab>("curtain");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
-
-  useEffect(() => {
-    if (mode !== "local") return;
-    let cancelled = false;
-    fetch("/api/samples")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data: SamplesResponse | null) => {
-        if (!cancelled && data && Array.isArray(data.samples)) {
-          setSamples(data.samples);
-        }
-      })
-      .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, [mode]);
 
   if (checking) {
     return (
@@ -171,18 +153,8 @@ export const Workspace: React.FC<WorkspaceProps> = ({ mode, checking, health, on
   const handleFile = (file: File | undefined | null) => {
     if (!file) return;
     setSelectedFile(file);
-    setSelectedSampleId(null);
     const fd = new FormData();
     fd.append("file", file);
-    fd.append("tta_views", String(ttaViews));
-    void runPredict(fd);
-  };
-
-  const handleSample = (sampleId: string) => {
-    setSelectedSampleId(sampleId);
-    setSelectedFile(null);
-    const fd = new FormData();
-    fd.append("sample_id", sampleId);
     fd.append("tta_views", String(ttaViews));
     void runPredict(fd);
   };
@@ -190,8 +162,6 @@ export const Workspace: React.FC<WorkspaceProps> = ({ mode, checking, health, on
   const handleRerun = () => {
     if (selectedFile) {
       handleFile(selectedFile);
-    } else if (selectedSampleId) {
-      handleSample(selectedSampleId);
     }
   };
 
@@ -293,11 +263,9 @@ export const Workspace: React.FC<WorkspaceProps> = ({ mode, checking, health, on
             </button>
           </div>
 
-          {(selectedFile || selectedSampleId) && (
+          {selectedFile && (
             <div className="file-meta-row">
-              <div className="file-name">
-                Active: {selectedFile ? selectedFile.name : selectedSampleId}
-              </div>
+              <div className="file-name">Active: {selectedFile.name}</div>
               <div style={{ display: "flex", gap: "8px" }}>
                 <button
                   type="button"
@@ -314,7 +282,6 @@ export const Workspace: React.FC<WorkspaceProps> = ({ mode, checking, health, on
                   disabled={submitting}
                   onClick={() => {
                     setSelectedFile(null);
-                    setSelectedSampleId(null);
                     setResult(null);
                     setErrorMsg(null);
                   }}
@@ -322,24 +289,6 @@ export const Workspace: React.FC<WorkspaceProps> = ({ mode, checking, health, on
                   Clear
                 </button>
               </div>
-            </div>
-          )}
-
-          {samples.length > 0 && (
-            <div className="sample-list">
-              <div className="rail-heading">Local Reference Cases</div>
-              {samples.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  className="sample-btn"
-                  disabled={submitting}
-                  onClick={() => handleSample(s.id)}
-                >
-                  <span className="sample-btn-title">{s.label}</span>
-                  <span className="sample-btn-sub">{s.dataset}</span>
-                </button>
-              ))}
             </div>
           )}
 
@@ -397,7 +346,7 @@ export const Workspace: React.FC<WorkspaceProps> = ({ mode, checking, health, on
                   marginBottom: "10px",
                 }}
               >
-                Select or drop a macula-centered color fundus photograph.
+                Upload or drop a macula-centered color fundus photograph.
               </h2>
               <p className="feature-copy" style={{ maxWidth: "58ch" }}>
                 ARGUS-Scan evaluates capture quality first, computes calibrated five-grade ICDR
